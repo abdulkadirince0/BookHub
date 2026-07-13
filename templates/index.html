@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Ana Sayfa
+
+{% endblock %}
+
+{% block content %}
+
+<h1>Kitap Listesi</h1>
+
+<form method="GET">
+
+<input
+type="text"
+name="search"
+placeholder="Kitap ara..."
+value="{{ search }}">
+
+<button>Ara</button>
+
+</form>
+
+<div class="books">
+
+{% for book in books %}
+
+<div class="card">
+
+<img src="{{ book.image }}">
+
+<h2>{{ book.title }}</h2>
+
+<p>{{ book.price }}</p>
+
+<p>{{ book.rating }}</p>
+<a href="/book/{{ loop.index0 }}">
+    <button>Detayları Gör</button>
+</a>
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

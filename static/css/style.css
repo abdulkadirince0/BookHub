@@ -1,0 +1,126 @@
+body{
+
+    background:#202124;
+
+    color:white;
+
+    font-family:Arial;
+
+    margin:30px;
+
+}
+
+.card{
+
+    display:inline-block;
+
+    width:250px;
+
+    background:white;
+
+    color:black;
+
+    margin:10px;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    text-align:center;
+
+}
+
+img{
+
+    width:150px;
+
+}
+form{
+
+    margin-bottom:30px;
+
+}
+
+input{
+
+    width:350px;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    border:none;
+
+    font-size:18px;
+
+}
+
+button{
+
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#00b894;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+}
+
+button:hover{
+
+    background:#019875;
+
+}nav{
+
+    background:#111;
+
+    color:white;
+
+    padding:20px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.logo{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+}
+
+.menu a{
+
+    color:white;
+
+    text-decoration:none;
+
+    margin-left:20px;
+
+}
+
+.container{
+
+    padding:30px;
+
+}
+
+.books{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+}
