@@ -1,9 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}
-
 Ana Sayfa
-
 {% endblock %}
 
 {% block content %}
@@ -12,15 +10,19 @@ Ana Sayfa
 
 <form method="GET">
 
-<input
-type="text"
-name="search"
-placeholder="Kitap ara..."
-value="{{ search }}">
+    <input
+        type="text"
+        name="search"
+        placeholder="Kitap ara..."
+        value="{{ search }}">
 
-<button>Ara</button>
+    <button type="submit">
+        Ara
+    </button>
 
 </form>
+
+<hr>
 
 <div class="books">
 
@@ -28,16 +30,21 @@ value="{{ search }}">
 
 <div class="card">
 
-<img src="{{ book.image }}">
+    <img src="{{ book.image }}" alt="{{ book.title }}">
 
-<h2>{{ book.title }}</h2>
+    <h2>{{ book.title }}</h2>
 
-<p>{{ book.price }}</p>
+    <!-- TEST AMAÇLI -->
+    <p><strong>ID:</strong> {{ book.id }}</p>
 
-<p>{{ book.rating }}</p>
-<a href="/book/{{ loop.index0 }}">
-    <button>Detayları Gör</button>
-</a>
+    <p><strong>Fiyat:</strong> {{ book.price }}</p>
+
+    <p><strong>Puan:</strong> {{ book.rating }}</p>
+
+    <a href="/book/{{ book.id }}">
+        <button>Detayları Gör</button>
+    </a>
+
 </div>
 
 {% endfor %}

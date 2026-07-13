@@ -1,6 +1,10 @@
 from flask import Flask, render_template, request
 from scraper import get_books
 
+# TEST
+print("İlk kitap:")
+print(get_books()[0])
+
 app = Flask(__name__)
 
 @app.route("/")
@@ -22,17 +26,22 @@ def home():
         search=search
     )
 
+
 @app.route("/book/<int:id>")
 def detail(id):
 
     books = get_books()
 
-    if id >= len(books):
+    book = next((b for b in books if b["id"] == id), None)
+
+    if book is None:
         return "Kitap bulunamadı."
 
-    book = books[id]
+    return render_template(
+        "detail.html",
+        book=book
+    )
 
-    return render_template("detail.html", book=book)
 
 if __name__ == "__main__":
     app.run(debug=True)
